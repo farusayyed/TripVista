@@ -1,7 +1,15 @@
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { DEMO_USER_NAME } from '../utils/demoAuth'
 import './Navbar.css'
 
-function Navbar() {
+function Navbar({ isLoggedIn, onLogout }) {
+  const navigate = useNavigate()
+
+  function handleLogout() {
+    onLogout()
+    navigate('/')
+  }
+
   return (
     <nav className="navbar">
       <Link to="/" className="navbar-brand">
@@ -14,9 +22,24 @@ function Navbar() {
         <NavLink to="/about" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
           About
         </NavLink>
+        {isLoggedIn ? (
+          <>
+            <span className="navbar-welcome">Welcome, {DEMO_USER_NAME}</span>
+            <button type="button" className="nav-link nav-logout" onClick={handleLogout}>
+              Logout
+            </button>
+          </>
+        ) : (
+          <NavLink
+            to="/login"
+            className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+          >
+            Login
+          </NavLink>
+        )}
       </div>
     </nav>
   )
 }
 
-export default Navbar;
+export default Navbar
