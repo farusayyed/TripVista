@@ -1,0 +1,51 @@
+.destination-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #0f2f38;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.destination-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+}
+
+.destination-card-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.destination-card:hover .destination-card-image {
+  transform: scale(1.04);
+}
+
+.destination-card-info {
+  padding: 1rem 1.1rem 1.25rem;
+}
+
+.destination-card-name {
+  margin: 0 0 0.25rem;
+  font-family: 'Syne', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f4f7f5;
+}
+
+.destination-card-country {
+  margin: 0;
+  font-family: 'Figtree', sans-serif;
+  font-size: 0.95rem;
+  color: #7ec8b3;
+}
+
+@media (min-width: 768px) {
+  .destination-card-image {
+    height: 240px;
+  }
+}
