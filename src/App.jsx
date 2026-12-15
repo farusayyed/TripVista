@@ -5,6 +5,7 @@ import Home from './pages/Home'
 import About from './pages/About'
 import DestinationDetails from './pages/DestinationDetails'
 import Login from './pages/Login'
+import Register from './pages/Register'
 import { clearDemoLogin, isDemoLoggedIn } from './utils/demoAuth'
 
 function App() {
@@ -30,6 +31,10 @@ function App() {
           <Route
             path="/login"
             element={<Login isLoggedIn={isLoggedIn} onLogin={handleLogin} />}
+          />
+          <Route
+            path="/register"
+            element={<Register isLoggedIn={isLoggedIn} />}
           />
         </Routes>
       </div>

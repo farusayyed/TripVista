@@ -1,5 +1,5 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom'
-import { DEMO_USER_NAME } from '../utils/demoAuth'
+import { getDemoUserName } from '../utils/demoAuth'
 import './Navbar.css'
 
 function Navbar({ isLoggedIn, onLogout }) {
@@ -24,7 +24,7 @@ function Navbar({ isLoggedIn, onLogout }) {
         </NavLink>
         {isLoggedIn ? (
           <>
-            <span className="navbar-welcome">Welcome, {DEMO_USER_NAME}</span>
+            <span className="navbar-welcome">Welcome, {getDemoUserName()}</span>
             <button type="button" className="nav-link nav-logout" onClick={handleLogout}>
               Logout
             </button>
