@@ -1,19 +1,23 @@
 import { useRef, useState } from 'react'
-import { Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import {
   DEMO_EMAIL,
-  checkDemoCredentials,
+  getMatchingDemoUser,
   setDemoLoggedIn,
 } from '../utils/demoAuth'
 import './Login.css'
 
 function Login({ isLoggedIn, onLogin }) {
   const navigate = useNavigate()
+  const location = useLocation()
   const isSubmittingRef = useRef(false)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
+  const [success, setSuccess] = useState(
+    location.state?.registered ? 'Registration successful! Please log in.' : '',
+  )
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   if (isLoggedIn) {
@@ -44,6 +48,7 @@ function Login({ isLoggedIn, onLogin }) {
 
     const validationError = validateForm()
     if (validationError) {
+      setSuccess('')
       setError(validationError)
       return
     }
@@ -51,17 +56,18 @@ function Login({ isLoggedIn, onLogin }) {
     isSubmittingRef.current = true
     setIsSubmitting(true)
     setError('')
+    setSuccess('')
 
-    const trimmedEmail = email.trim()
+    const matchedUser = getMatchingDemoUser(email, password)
 
-    if (!checkDemoCredentials(trimmedEmail, password)) {
+    if (!matchedUser) {
       setError('Incorrect email or password. Please try again.')
       isSubmittingRef.current = false
       setIsSubmitting(false)
       return
     }
 
-    setDemoLoggedIn()
+    setDemoLoggedIn(matchedUser.fullName)
     onLogin()
     navigate('/', { replace: true })
   }
@@ -75,7 +81,8 @@ function Login({ isLoggedIn, onLogin }) {
         </p>
         <p className="login-demo-note">
           Demo authentication only — not secure for production. Use{' '}
-          <strong>{DEMO_EMAIL}</strong> / <strong>TripVista123</strong>.
+          <strong>{DEMO_EMAIL}</strong> / <strong>TripVista123</strong>, or an
+          account you registered in this browser.
         </p>
 
         <form className="login-form" onSubmit={handleSubmit} noValidate>
@@ -92,6 +99,7 @@ function Login({ isLoggedIn, onLogin }) {
             onChange={(event) => {
               setEmail(event.target.value)
               if (error) setError('')
+              if (success) setSuccess('')
             }}
             placeholder="you@example.com"
           />
@@ -110,6 +118,7 @@ function Login({ isLoggedIn, onLogin }) {
               onChange={(event) => {
                 setPassword(event.target.value)
                 if (error) setError('')
+                if (success) setSuccess('')
               }}
               placeholder="Enter your password"
             />
@@ -124,11 +133,19 @@ function Login({ isLoggedIn, onLogin }) {
           </div>
 
           {error ? <p className="login-error">{error}</p> : null}
+          {success ? <p className="login-success">{success}</p> : null}
 
           <button className="login-submit" type="submit" disabled={isSubmitting}>
             {isSubmitting ? 'Signing in…' : 'Login'}
           </button>
         </form>
+
+        <p className="login-footer">
+          Need an account?{' '}
+          <Link to="/register" className="login-footer-link">
+            Register
+          </Link>
+        </p>
       </section>
     </main>
   )
